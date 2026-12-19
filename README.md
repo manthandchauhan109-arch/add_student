@@ -5,13 +5,13 @@ A simple web app built with Python, [Streamlit](https://streamlit.io/), and [Pan
 ## Features
 
 - Clean Streamlit form with inputs for:
-  - **Student Name** (required)
-  - **Student Address** (optional)
-  - **Student Email** (required)
-  - **Student Phone Number** (required, preserved as text)
-- Automatically creates `student.csv` on the first submission if it does not already exist.
-- Validates required fields before saving and displays clear success or error feedback.
-- Displays the updated student table immediately after each submission.
+  - **Student name** (required)
+  - **Student address** (optional)
+  - **Student email** (required)
+  - **Student phone number** (required, stored as text via `dtype=str`)
+- Safely loads `student.csv` via `load_students()` — returns an empty DataFrame if the file is missing or empty, and creates `student.csv` on the first submission.
+- Validates required fields (`name`, `email`, and `phone`) before saving, trimming leading/trailing whitespace.
+- Displays success/error feedback and renders the updated student table with `st.dataframe`.
 
 ## Project Structure
 
@@ -48,12 +48,3 @@ add_student/
    ```
 
 4. Open the local URL shown in your terminal (usually `http://localhost:8501`) in a browser.
-
-## Fixes Applied
-
-Compared to the initial draft snippet, the following bugs were fixed so the app runs cleanly:
-- Added missing commas and wrapped `"address"` in a list when constructing the `new_student` DataFrame.
-- Fixed `to_csv("student.scv.", indax=False)` to `to_csv("student.csv", index=False)`.
-- Handled missing `student.csv` on first run via `load_students()` and preserved phone numbers as strings (`dtype={"phone": str}`).
-- Updated the confirmation message from `"customer addes successfully"` to `"Student added successfully!"`.
-- Trimmed whitespace with `.strip()` during validation and submission.
